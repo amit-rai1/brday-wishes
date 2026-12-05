@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Shikha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #210d2b, #5c194b, #b13d70);
+    color: white;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+.hearts span {
+    position: fixed;
+    bottom: -50px;
+    color: #ffb6d5;
+    font-size: 24px;
+    animation: float 10s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.hearts span:nth-child(2) { left: 25%; animation-delay: 3s; }
+.hearts span:nth-child(3) { left: 45%; animation-delay: 1s; }
+.hearts span:nth-child(4) { left: 70%; animation-delay: 4s; }
+.hearts span:nth-child(5) { left: 90%; animation-delay: 2s; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    20% { opacity: .8; }
+    100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+}
+
+.card {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 45px 35px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 28px;
+    background: rgba(255,255,255,.10);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 70px rgba(0,0,0,.3);
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.top {
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #ffd5e7;
+    text-transform: uppercase;
+}
+
+.cake {
+    font-size: 75px;
+    margin: 22px 0 10px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 85px);
+    color: #ffcfdf;
+    font-weight: normal;
+    text-shadow: 0 0 25px rgba(255,180,210,.5);
+}
+
+.name {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.line {
+    width: 90px;
+    height: 2px;
+    background: #ffc3dc;
+    margin: 20px auto 28px;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 2.1;
+    color: #fff0f6;
+    font-weight: 300;
+}
+
+.message p {
+    margin-bottom: 18px;
+}
+
+.highlight {
+    color: #ffd0e3;
+    font-weight: 500;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: #ffcfdf;
+    margin-top: 25px;
+}
+
+.heart {
+    color: #ff7da9;
+    font-size: 26px;
+    animation: beat 1s infinite;
+    display: inline-block;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.3); }
+}
+
+button {
+    margin-top: 28px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff80ab, #ffb6d5);
+    color: #571338;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(255,100,160,.3);
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 5px 35px rgba(255,100,160,.6);
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #f8c9dc;
+}
+
+#surprise {
+    display: none;
+    margin-top: 25px;
+    font-size: 20px;
+    color: #ffd0e3;
+    font-family: 'Great Vibes', cursive;
+}
+
+@media(max-width: 500px) {
+    .card { padding: 35px 20px; }
+    .message { font-size: 13px; }
+    .name { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" aria-hidden="true">
+    <span>❤</span>
+    <span>♡</span>
+    <span>❤</span>
+    <span>♡</span>
+    <span>❤</span>
+</div>
+
+<main class="card">
+
+    <div class="top">A Special Day For Someone Special</div>
+
+    <div class="cake" aria-hidden="true">🎂</div>
+
+    <h1>Happy Birthday</h1>
+    <div class="name">SHIKHA ❤️</div>
+
+    <div class="line" aria-hidden="true"></div>
+
+    <div class="message">
+
+        <p>
+            Aaj ka din tumhare liye bahut khaas hai,
+            aur tum mere liye usse bhi zyada khaas ho.
+        </p>
+
+        <p>
+            Bhagwan se bas yahi dua hai ki tum hamesha
+            khush raho, muskurati raho, aur tumhari zindagi
+            mein kabhi koi kami na aaye.
+        </p>
+
+        <p>
+            Aage kya hoga, kya nahi hoga, ye to waqt pe
+            chhodte hain... par jo bhi ho, meri dua aur
+            mera pyaar hamesha tumhare saath rahega.
+        </p>
+
+        <p class="highlight">
+            Ek baar phir se Happy Birthday meri jaan ❤️
+        </p>
+
+        <p>
+            Tumhari muskaan hi meri sabse badi khushi hai.
+        </p>
+
+    </div>
+
+    <div class="signature">
+        With Lots of Love <span class="heart" aria-hidden="true">♥</span>
+    </div>
+
+    <button type="button" aria-expanded="false" aria-controls="surprise" onclick="showSurprise()">
+        One More Surprise ❤️
+    </button>
+
+    <div id="surprise" aria-live="polite">
+        You are my favourite reason to smile. ❤️
+        <br>
+        Hamesha khush rehna, meri jaan! 🌹
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE · JUST FOR YOU
+    </div>
+
+</main>
+
+<script>
+function showSurprise() {
+    const surprise = document.getElementById("surprise");
+    const button = document.querySelector("button");
+
+    surprise.style.display = "block";
+    button.setAttribute("aria-expanded", "true");
+    createHearts();
+}
+
+function createHearts() {
+    for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.textContent = "❤️";
+        heart.setAttribute("aria-hidden", "true");
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "-30px";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+        heart.style.pointerEvents = "none";
+        heart.style.zIndex = "10";
+        heart.style.transition = "transform 4s linear, opacity 4s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.style.transform = "translateY(-110vh) rotate(360deg)";
+            heart.style.opacity = "0";
+        }, 100);
+
+        setTimeout(() => heart.remove(), 4200);
+    }
+}
+</script>
+
+</body>
+</html>
