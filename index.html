@@ -60,12 +60,12 @@ body {
     box-shadow: 0 20px 70px rgba(0,0,0,.3);
     position: relative;
     z-index: 2;
-    animation: appear 1.5s ease;
+    animation: appear 1.2s cubic-bezier(.2,.8,.2,1) both;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(35px) scale(.94); filter: blur(8px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
 .top {
@@ -73,12 +73,23 @@ body {
     letter-spacing: 5px;
     color: #ffd5e7;
     text-transform: uppercase;
+    animation: reveal .7s ease .25s both;
 }
 
 .cake {
     font-size: 75px;
     margin: 22px 0 10px;
-    animation: bounce 2s infinite;
+    animation: bounce 2s 1s infinite, cakeReveal .8s ease .45s both;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cakeReveal {
+    from { opacity: 0; filter: blur(5px); }
+    to { opacity: 1; filter: blur(0); }
 }
 
 @keyframes bounce {
@@ -92,6 +103,7 @@ h1 {
     color: #ffcfdf;
     font-weight: normal;
     text-shadow: 0 0 25px rgba(255,180,210,.5);
+    animation: reveal .8s ease .6s both;
 }
 
 .name {
@@ -100,6 +112,7 @@ h1 {
     letter-spacing: 3px;
     color: white;
     margin-bottom: 25px;
+    animation: reveal .8s ease .75s both;
 }
 
 .line {
@@ -107,6 +120,7 @@ h1 {
     height: 2px;
     background: #ffc3dc;
     margin: 20px auto 28px;
+    animation: reveal .7s ease .9s both;
 }
 
 .message {
@@ -114,11 +128,27 @@ h1 {
     line-height: 2.1;
     color: #fff0f6;
     font-weight: 300;
+    animation: reveal .8s ease 1s both;
 }
 
 .message p {
     margin-bottom: 18px;
+    animation: reveal .7s ease both;
 }
+
+.message p:nth-child(1) { animation-delay: 1.05s; }
+.message p:nth-child(2) { animation-delay: 1.2s; }
+.message p:nth-child(3) { animation-delay: 1.35s; }
+.message p:nth-child(4) { animation-delay: 1.5s; }
+.message p:nth-child(5) { animation-delay: 1.65s; }
+
+.signature,
+.footer {
+    animation: reveal .8s ease both;
+}
+
+.signature { animation-delay: 1.8s; }
+.footer { animation-delay: 2.15s; }
 
 .highlight {
     color: #ffd0e3;
@@ -155,11 +185,22 @@ button {
     cursor: pointer;
     box-shadow: 0 5px 25px rgba(255,100,160,.3);
     transition: .3s;
+    animation: buttonReveal .8s ease 2s both;
+}
+
+@keyframes buttonReveal {
+    from { opacity: 0; filter: blur(4px); }
+    to { opacity: 1; filter: blur(0); }
 }
 
 button:hover {
     transform: scale(1.06);
     box-shadow: 0 5px 35px rgba(255,100,160,.6);
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
 .footer {
@@ -175,12 +216,24 @@ button:hover {
     font-size: 20px;
     color: #ffd0e3;
     font-family: 'Great Vibes', cursive;
+    animation: reveal .8s ease both;
 }
 
 @media(max-width: 500px) {
     .card { padding: 35px 20px; }
     .message { font-size: 13px; }
     .name { font-size: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
 }
 </style>
 </head>
@@ -266,6 +319,10 @@ function showSurprise() {
 }
 
 function createHearts() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
     for (let i = 0; i < 25; i++) {
         const heart = document.createElement("div");
         heart.textContent = "❤️";
@@ -287,6 +344,12 @@ function createHearts() {
         setTimeout(() => heart.remove(), 4200);
     }
 }
+
+window.addEventListener("load", () => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        createHearts();
+    }
+});
 </script>
 
 </body>
